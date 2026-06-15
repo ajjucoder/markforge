@@ -1,105 +1,96 @@
-# Construction — the parametric grid
+# Construction — the grid & primitives
 
-Every mark is built on one fixed canvas so it is reproducible, scalable, and
-favicon-legible. These numbers are the system; reuse them verbatim.
+Marks are built on a fixed grid so they are reproducible, scalable, and
+favicon-legible. **Default to a free-standing mark.** Only wrap it in the
+bezel/screen app-icon skeleton when an actual OS app icon is explicitly required
+— a boxed mark reads as a widget, not a logo.
 
-## The canvas
+## A. Free-standing mark (the default)
 
-`viewBox="0 0 1024 1024"` — the whole system lives here.
+Work in `viewBox="0 0 200 200"`, glyph optically centred. Flat fills, two colors
+(ink + one accent). No gradients, no shadows.
 
-| Element | Geometry | Notes |
-|---|---|---|
-| **Safe area** | inset 100 → `824²` | nothing structural outside this |
-| **Bezel** | `x100 y100 w824 h824 rx184` | catches top-down light (vertical gradient) |
-| **Screen** | `x160 y160 w704 h704 rx140` | 60px inset; darker field the glyph sits on |
-| **Glyph field** | centred on `(512,512)`, ≈ `424²` | where the meaning lives |
+### Letterform skeleton (own one letter)
 
-The bezel/screen radii follow Apple's continuous-corner feel: outer `rx184`,
-inner `rx140`. Keep the 60px bezel thickness constant.
-
-## Primitive vocabulary
-
-Build glyphs from **only** these:
-
-- **Pill / rounded rect** — `rx ≈ ½ × min(w,h)` for a true pill, or `rx ≈ 0.22 × w`
-  for a soft panel. This is the workhorse.
-- **Circle** — nodes, bookmark dots, bubbles.
-- **Simple path** — gentle cubic Béziers for organic edges (an open book's pages,
-  a balloon tail). Keep control points few and symmetric.
-
-### The signature tilt
-
-Pick **one** angle and reuse it everywhere as the system's fingerprint. The
-reference example uses **−15°** (Cadence's quote-mark tilt). Apply it to the
-accent square in the wordmark, list bullets, and at least one glyph, so the
-whole identity rhymes. `transform="rotate(-15 cx cy)"`.
-
-## Light & dark finishes
-
-Produce **two** finishes of every mark:
+A reusable "A" skeleton — adapt the coordinates to whatever letter the brand owns:
 
 ```
-Paper (light UI)                 Reader (dark UI)
-  bezel: #FCFDFF → #D9E1F2          bezel: #2b3c6e → #0B1020  (+ 2px light edge stroke @ .25)
-  screen: #19234a → #0B1020         screen: #0e1530 → #070b18
-  glyph:  pale  #EEF4FF             glyph:  pale  #D6E4FF
-  accent: #2563EB                   accent: #3B82F6 (one step brighter)
-  tone:   accent @ .16              tone:   accent @ .22
+apex (100,44) · feet (46,162) & (154,162) · crossbar at y120 · stroke 22 · round caps/joins
 ```
-
-The "tone" is the medium's texture as an SVG `<pattern>` — e.g. screentone:
 
 ```svg
-<pattern id="tone" width="26" height="26" patternUnits="userSpaceOnUse">
-  <circle cx="6" cy="6" r="2.4" fill="#2563eb" opacity=".16"/>
-</pattern>
+<path d="M46 162 L100 44 L154 162" fill="none" stroke="#0D1322" stroke-width="22"
+      stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M77 120 L123 120" fill="none" stroke="#2563EB" stroke-width="20" stroke-linecap="round"/>
 ```
 
-## Worked glyphs (all on the 1024 grid)
+### One idea per mark — ten worked "A" constructions
 
-**Panel Page** — a comic page; the azure panel is "the one you're reading":
+Each is the *same letter* expressed through one distinct idea (from the Azure
+Scans study). Steal the technique, not the letter:
+
+| Idea | Technique |
+|---|---|
+| **Panel / stripes** | clip the filled letter, fill with horizontal bars + gutters; one bar accent |
+| **Brushstroke** | curved legs, round caps, an accent swash crossbar — a single gesture |
+| **Monogram (A·S)** | the letter in ink + a small second initial in the accent, locked tight |
+| **Scanline** | filled letter sliced by thin paper gaps, one slice offset + accent |
+| **Two-slab** | two leaning slabs whose negative gutter forms the letter; accent crossbar |
+| **Summit** | the letter as a peak, accent "snow" triangle, paper slot opening the legs |
+| **Dog-ear** | clean letter + a folded-corner triangle in the accent |
+| **Pixel / 8-bit** | the letter built from square modules on a grid, one accent module |
+| **Decode** | half solid, half dissolving into pixels — analogue → digital |
+| **Knockout** | accent (or ink) solid shape with the letter cut out as negative space |
+
+Filled-letter clip path (for stripe/scanline/pixel/decode ideas):
+
 ```svg
-<rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/>
-<rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/>
-<rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/>  <!-- 20px gutter -->
+<clipPath id="A"><path d="M100 34 L168 170 L32 170 Z M100 96 L132 162 L68 162 Z" clip-rule="evenodd"/></clipPath>
 ```
 
-**Open Book** — two leaves on a spine (the act of reading):
-```svg
-<path d="M512,398 C566,368 664,362 716,384 L716,628 C664,610 566,616 512,646 Z" fill="#D6E4FF"/>
-<path d="M512,398 C458,368 360,362 308,384 L308,628 C360,610 458,616 512,646 Z" fill="#D6E4FF"/>
-<rect x="503" y="394" width="18" height="256" rx="9" fill="#3B82F6"/>
-```
+The pattern: **2–4 primitives, exactly one of them the accent, on round-number
+coordinates.**
 
-**Monogram from two pills** — the reference's exact two-pill move, joined to a letter:
-```svg
-<rect x="474" y="300" width="72" height="424" rx="36" transform="rotate(-14 512 320)" fill="#D6E4FF"/>
-<rect x="474" y="300" width="72" height="424" rx="36" transform="rotate(14 512 320)"  fill="#D6E4FF"/>
-<rect x="410" y="556" width="204" height="60" rx="30" fill="#3B82F6"/>  <!-- crossbar = accent -->
-```
+## B. App-icon skeleton (only when an OS icon is required)
 
-The pattern: **2–4 primitives, one of them the lone accent, all on round-number
-coordinates.** If a glyph needs more than ~6 shapes, it is too busy.
+`viewBox="0 0 1024 1024"`:
 
-## Verify visually — never trust the source
+| Element | Geometry |
+|---|---|
+| Bezel | `x100 y100 w824 h824 rx184` (subtle top-down light) |
+| Screen | `x160 y160 w704 h704 rx140` (60px inset) |
+| Glyph field | centred on `(512,512)`, ≈ `424²` |
 
-After writing the HTML/SVG, screenshot it and *look*. Iterate until each mark
-reads at a glance and survives 16px.
+Even here, keep it flat-ish and let the free-standing glyph drive — don't pile on
+gloss.
+
+## The signature tilt
+
+Pick one angle (e.g. **−15°**) and reuse it as the system's fingerprint — the
+wordmark accent square, a list bullet, one glyph. `transform="rotate(-15 cx cy)"`.
+
+## Light & dark
+
+Two finishes of every mark. Free-standing: ink `#0D1322` + accent `#2563EB` on
+paper; invert to paper `#EDF2FF` + bright accent `#3B82F6` on `#0B1020`.
+
+## Verify by looking — never trust the source
+
+After authoring, screenshot and *look*. Iterate until each mark passes the Apple
+test (one breath / from memory / abstract-but-anchored / survives 16px).
 
 ```bash
-# full page
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --hide-scrollbars \
+  --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1.5 \
   --screenshot=/tmp/shot.png --window-size=1200,3400 \
   "file:///ABSOLUTE/PATH/identity.html"
 
-# zoom a region for inspection (needs Pillow)
-python3 - <<'PY'
+python3 - <<'PY'   # zoom a band to inspect glyphs
 from PIL import Image
 im = Image.open('/tmp/shot.png'); w,h = im.size
-im.crop((0,int(h*0.6),w,int(h*0.82))).resize((int(w*1.6),int(h*0.22*1.6))).save('/tmp/zoom.png')
+im.crop((0,int(h*0.50),w,int(h*0.66))).save('/tmp/zoom.png')
 PY
 ```
 
-Then read `/tmp/zoom.png`. Ask of each glyph: *can I name what it is in one word
+Read `/tmp/zoom.png`. For each glyph ask: *can I name what it is in one word
 without the caption?* If not, redraw — do not ship it.

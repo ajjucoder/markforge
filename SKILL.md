@@ -1,103 +1,142 @@
 ---
-name: markforge
+name: logo-maker
 description: >-
-  Use when designing a logo, brand mark, app icon, or visual identity for a
-  product or project — including "design a logo", "make an app icon", "create a
-  brand identity / mark", "redesign our logo", "logo concepts", or porting the
-  feel of one brand's mark onto another. Produces meaning-first, geometry-driven
-  marks built from rounded primitives on a parametric grid, plus a numbered
-  identity showcase (philosophy → mark → construction → variations → wordmark →
-  legibility → palette) and production SVG / favicon / PWA icons. Bias toward
-  restraint and meaning over decoration; refuse "AI-slop" gradients-as-decoration.
+  Use when designing a logo, brand mark, app icon, wordmark, or visual identity
+  for a product or project — including "design a logo", "make a logo / app
+  icon", "create a brand mark / identity", "redesign our logo", or "logo
+  concepts". Invokable as /logo-maker. First studies the actual project (its
+  code, README, purpose, audience) and distills it to one core idea, then builds
+  an Apple-simple mark — instantly legible, often abstract but always meaningful
+  — from disciplined geometry with a single accent color, and presents it as a
+  numbered identity showcase plus production SVG / favicon / PWA icons. Hard
+  rule: never produce generic AI-slop (system-font letter on a rainbow gradient,
+  clip-art objects, app-tile widgets, meaningless decoration).
 ---
 
-# Markforge — meaningful, geometry-first logo identities
+# logo-maker — understand the project, then make a mark worthy of it
 
-A method for constructing brand marks that look *crafted*, not generated. It
-codifies a single repeatable system: derive a design philosophy, build the glyph
-from a few disciplined primitives on a fixed grid, ration the color, prove the
-mark at favicon size, and present it as a numbered identity page.
+A repeatable method for designing logos that look **engineered, not generated**.
+The output target is an *Apple-grade* mark: so simple you could redraw it from
+memory, instantly legible at any size, often abstract — but every part means
+something true about the product.
 
-## The one rule
+## The two unbreakable rules
 
-**Every glyph must mean something true about the product.** A mark that is just
-"a cool letter on a gradient" is rejected. Before drawing, name in one sentence
-what the symbol *is* (a panel, a waveform, a quote, a page-spread) and *why it
-belongs to this product*. If you cannot, you do not have a mark yet.
+1. **Understand the project before you draw.** A logo is an argument about what
+   the product *is*. You cannot make that argument until you know the product.
+   Always run Phase 0 below.
+2. **Meaning over decoration. No slop.** If the mark is a system-font letter on a
+   gradient, a stock object (book/bubble/globe/rocket), an app-tile widget, or
+   shapes that mean nothing — it is rejected and redrawn. See the slop test.
 
-## The seven principles
+## Phase 0 — understand the project (never skip)
 
-1. **Learn the craft, don't copy the look.** When given a reference brand, study
-   its *method* — geometry, structure, color discipline, texture — and re-aim it
-   at the new brand. Never lift its palette or its literal glyph.
-2. **Build from rounded primitives.** Rounded rectangles (pill radius
-   `rx ≈ ½ width`), circles, and simple paths. One **signature tilt** (e.g.
-   −15°) gives the whole system a fingerprint. No clip-art, no stock icons.
-3. **Bezel → screen → glyph.** The app-icon skeleton: an outer bezel that catches
-   top-down light, an inset darker field, one symbol resting on it. Keep the
-   bones across every concept; only the glyph changes.
-4. **Ration the color.** Ink + paper + **exactly one** accent that carries
-   meaning (often the brand's namesake). Color is information, never decoration.
-   A second accent must be justified or removed.
-5. **One parametric grid.** Everything is placed with round numbers on a fixed
-   canvas (default `1024²`) so the mark is reproducible and scalable. See
-   `references/construction.md`.
-6. **Progressive legibility.** The silhouette must still read at **16px**. Detail
-   (text lines, fine texture) may fade out small; the core idea may not. Always
-   render a 64→16px row and verify.
-7. **Wear the medium's texture.** Borrow the surface of the product's own world
-   (paper grain for writing tools, screentone halftone for comics, waveform for
-   audio) as a quiet background texture — never as noise.
+Before any pixels:
+
+- **Read the product.** Open the repo: `README`, package metadata, the landing
+  page / app shell, existing brand tokens (colors, fonts in CSS). If it's not
+  code, read whatever describes it.
+- **Answer five questions in writing:**
+  1. What does it *do*, in one sentence a stranger would understand?
+  2. Who is it for, and what world does that audience live in?
+  3. What is the *one* idea the mark must carry? (Not three — one.)
+  4. What is its name really saying? (Literal meaning, language roots, a letter
+     worth owning.)
+  5. What would be the *obvious, lazy, slop* version — so you can refuse it?
+- **List 4–6 concrete nouns/verbs** from the product's world. These are glyph
+  candidates. Cross out any that are clichés for the category.
+
+Only when these are answered do you proceed.
+
+## The Apple test (apply to every candidate)
+
+A mark ships only if it passes all four:
+
+- **One breath.** You can say what it is in one short phrase.
+- **From memory.** Someone could sketch it after seeing it once.
+- **Abstract-but-anchored.** It can be non-literal, but it resolves to a real
+  meaning when explained — never "it just looks cool."
+- **Survives 16px.** The silhouette still reads at a favicon.
+
+## The seven craft principles
+
+1. **Free-standing first.** Prefer a bare letterform / monogram / symbol that
+   stands on any surface. Reserve the rounded-square "bezel" container for when
+   an actual app icon is explicitly required — otherwise it reads as a *widget*,
+   not a logo. (This is the most common slop tell.)
+2. **Flat, not glossy.** Two flat colors read "brand"; gradients, bevels and
+   inner-glows read "app tile." Depth comes from the idea, not effects.
+3. **Build from primitives.** Rounded rects (pill radius `rx ≈ ½ w`), circles,
+   simple Béziers, on a fixed grid. One **signature tilt** (e.g. −15°) is the
+   system's fingerprint. 2–4 shapes per glyph; if it needs >6, it's too busy.
+4. **Own one letter (often).** The strongest tech marks are one charged
+   letterform. Make that letter unmistakably *this* brand.
+5. **Ration the color.** Ink + paper + **exactly one** accent, ideally the
+   brand's namesake or signal color. The accent marks the one thing that matters.
+6. **Wear the medium's texture, quietly.** Borrow the product's own surface
+   (paper grain, screentone, waveform) at low opacity — felt, never loud.
+7. **Verify by looking, not by reading SVG.** Screenshot every candidate and
+   judge it with your eyes. Iterate until it reads.
 
 ## Process
 
-Work in this order. Do not skip to drawing.
+1. **Phase 0** — understand the project (above).
+2. **Derive the philosophy** — one paragraph + the principles in the brand's
+   voice. (Showcase section 01.)
+3. **Palette & type** — ink, paper, one accent (+ deep/bright variants); a
+   distinctive display + clean sans, never Inter/Arial/Roboto. See
+   `references/palette-and-type.md`.
+4. **Construct the marks** — 3–10 candidates, *each one idea*, on the shared grid.
+   Mostly free-standing. See `references/construction.md`.
+5. **Verify** — headless-Chrome screenshot + the Apple test + the 16px row. Fix or
+   cut anything that fails. The verify loop is in `references/construction.md`.
+6. **Assemble the showcase** — fill `assets/identity-template.html`: the numbered
+   01–07 page (philosophy, mark, construction, variations, wordmark, legibility,
+   palette). Open it in the browser.
+7. **Ship production assets** — chosen glyph as clean SVG + favicon + PWA icons.
+   See `references/output.md`.
 
-1. **Interrogate the product.** What does it *do*? What world does it live in?
-   List 4–6 concrete nouns from that world — these become candidate glyphs.
-2. **Study the reference (if any).** Open the reference's real asset files (SVG,
-   icon, site CSS). Extract: glyph geometry, the bezel/screen structure, the
-   color count + accent, the type pairing, the texture. Write these down as
-   "aspects learned," then translate each to the new brand in a table.
-3. **Derive a philosophy.** One short paragraph + the seven principles re-stated
-   in the new brand's voice. This is section 01 of the showcase.
-4. **Define the palette and type.** Ink, paper, one accent (+ a deep + a bright
-   variant for light/dark). A distinctive display + clean sans pairing — never
-   Inter/Arial/Roboto. See `references/palette-and-type.md`.
-5. **Construct the marks.** Build 3–5 glyphs, **each tied to a named meaning**,
-   on the shared grid. Render light ("paper") and dark ("reader") finishes.
-   See `references/construction.md` for exact geometry.
-6. **Verify visually.** Screenshot with headless Chrome and *look* — do not trust
-   the SVG source. Check the 16px row. Iterate until each mark reads. The
-   verification loop is in `references/construction.md`.
-7. **Assemble the showcase.** Fill `assets/identity-template.html` — the numbered
-   01–07 page (philosophy, mark, construction grid, variations, wordmark,
-   legibility, palette). Open it in the browser.
-8. **Ship production assets.** Export the chosen glyph as clean standalone SVG,
-   plus favicon and PWA icons (`144`, `192`, maskable). See
-   `references/output.md`.
+## Flagship technique (start here)
 
-## Anti-slop checklist (reject if any are true)
+The single most reliable way to hit an Apple-grade, meaningful mark:
 
-- [ ] The glyph is a plain letter set in a system font (Arial/Helvetica/Inter).
-- [ ] A multi-stop rainbow gradient is doing the work instead of a shape.
+> **Take the letter the brand owns, then fill or build it from the product's own
+> visual grammar.** A reader app → the "A" built from stacked page-panels with one
+> accent panel. An audio app → the letter carved by a waveform. A finance app →
+> the letter ruled like a ledger. The letterform gives instant legibility; the
+> medium's grammar gives the meaning. One accent marks the one thing that matters.
+
+This is the highest-hit-rate pattern — lead with it, then explore others.
+
+## Generate many, ship few
+
+Quality is a filtering problem, not a generation problem.
+
+- Produce **8–12 candidates**, each a different idea on the same letter/grid.
+- Run **every** one through the Apple test + a screenshot. Most will fail — that
+  is expected and correct.
+- **Cut the failures. Do not pad the deliverable with weak marks** to hit a count.
+  Present only the ones that read, and name a single clear **recommended pick**.
+- A deck of three strong marks beats ten where seven are slop.
+
+## The slop test — reject if ANY are true
+
+- [ ] A plain letter in a system font (Arial/Helvetica/Inter/Roboto).
+- [ ] A multi-stop rainbow gradient doing the work instead of a shape.
+- [ ] A literal stock object for the category (book, speech bubble, globe,
+      rocket, lightbulb, gear) with no twist.
+- [ ] Boxed in a glossy rounded square so it looks like an app widget.
 - [ ] More than one accent color, none of which means anything.
-- [ ] The mark dissolves into a blob at 16px.
+- [ ] Dissolves into a blob at 16px.
 - [ ] The symbol could belong to any product in any industry.
-- [ ] Drop-shadows / glows / bevels are hiding a weak silhouette.
+- [ ] You can't explain in one sentence what it means about *this* product.
 
 ## Reference files
 
-- `references/construction.md` — the parametric grid, primitive vocabulary, the
-  signature tilt, worked glyph examples, and the headless-Chrome verify loop.
-- `references/palette-and-type.md` — color rationing rules and type pairings.
-- `references/output.md` — exporting SVG, favicon, and PWA icons.
-- `assets/identity-template.html` — the numbered showcase page to fill in.
-
-## Worked example
-
-This skill was distilled from an Azure Scans (manga/manhwa reader) identity that
-learned its craft from the Cadence brand: Cadence's two `−15°` quote-pills →
-Azure Scans' panel/page/balloon/scroll glyphs; Cadence's warm-paper + single navy
-→ a cool manga-page + single azure; Cadence's paper grain → screentone halftone.
-Same method, entirely different brand. That is the target outcome.
+- `references/construction.md` — the grid, primitive vocabulary, the signature
+  tilt, worked letterform examples, and the headless-Chrome verify loop.
+- `references/palette-and-type.md` — color rationing + type pairings.
+- `references/output.md` — exporting SVG, favicon, PWA, `.icns`.
+- `assets/identity-template.html` — the numbered showcase to fill in.
+- `examples/azure-scans.html` — a worked output (a manga/manhwa reader): ten
+  free-standing "A" constructions, each a single meaning, one azure accent.

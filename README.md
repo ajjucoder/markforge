@@ -1,67 +1,73 @@
-# 🔨 markforge
+# 🅰️ logo-maker
 
-**An [Agent Skill](https://www.anthropic.com/news/skills) for designing meaningful, geometry-first logo identities.**
+**An [Agent Skill](https://www.anthropic.com/news/skills) that designs real logos — not AI slop.**
 
-Most AI logo output is slop: a letter in a system font on a rainbow gradient,
-meaning nothing. Markforge is a portable skill that makes an agent design like a
-disciplined studio instead — every mark is built from a few rounded primitives on
-a fixed grid, uses exactly one accent color, *means something true about the
-product*, and is proven legible down to 16px. It ships the marks as a numbered
-identity page plus production SVG / favicon / PWA icons.
+Most AI logo output is slop: a letter in a system font on a rainbow gradient, or a
+glossy rounded-square "app tile" that means nothing. `logo-maker` makes an agent
+work like a disciplined studio instead:
 
-> It is **model-agnostic** — the skill is just Markdown. It works in Claude Code,
-> Claude.ai, or any agent runtime that understands the Agent Skills format.
+1. **Understand the project first** — read its code, README, purpose and audience,
+   and distil it to *one* core idea.
+2. **Build an Apple-simple mark** — instantly legible, often abstract but always
+   meaningful, from clean geometry with a single accent color.
+3. **Generate many, ship few** — produce a dozen candidates, screenshot and judge
+   every one, cut the failures, and recommend a single best pick.
+
+Invoke it as **`/logo-maker`** (or just ask "design a logo for …"). It is
+model-agnostic — the skill is plain Markdown that works in Claude Code,
+Claude.ai, or any agent runtime that reads the Agent Skills format.
 
 ---
+
+## The rules it enforces
+
+- **Free-standing first** — a bare letterform/monogram that stands on any surface;
+  the rounded-square bezel is only for actual OS app icons (otherwise it's a
+  widget, not a logo).
+- **Flat, two colors** — ink + paper + exactly **one** accent that carries meaning.
+- **One letter, owned** — the strongest tech marks are one charged letterform.
+- **One idea per mark** — panels, a single stroke, a scan slice, a fold — never
+  decoration for its own sake.
+- **Verify by looking** — headless-Chrome screenshot, the Apple test, the 16px row.
+- **The slop test** — reject system-font letters, rainbow gradients, clip-art
+  objects (book/bubble/globe/rocket), app-tile widgets, and anything that could
+  belong to any product in any industry.
 
 ## What it produces
 
 A numbered identity showcase (`01`–`07`) and the assets behind it:
 
-1. **Philosophy** — the principles, in the brand's voice
-2. **The mark** — primary glyph in light ("paper") and dark ("reader") finishes
-3. **The construction** — the parametric grid the mark is built on
-4. **Variations** — 3–5 marks, *each tied to a real meaning*
-5. **The wordmark** — display serif + a single accent detail
-6. **Legibility** — a 64 → 16px row proving the silhouette survives
-7. **The palette** — ink + paper + one accent
+1. Philosophy · 2. The mark (light + dark) · 3. The construction grid ·
+4. Variations (each a meaning) · 5. Wordmark · 6. 16px legibility · 7. Palette
 
-See [`examples/azure-scans.html`](examples/azure-scans.html) for a full worked
-output (a manga/manhwa reader whose craft was *learned from*, not copied off,
-another brand).
-
-## The method in one breath
-
-> **Learn the craft, don't copy the look.** Study a reference's geometry,
-> structure, color discipline and texture — then re-aim them at the new brand.
-> Build the glyph from rounded primitives on a `1024²` grid with one signature
-> tilt. Ration the palette to a single meaningful accent. Make every glyph name a
-> real thing about the product. Prove it at 16px. Refuse decoration.
+See [`examples/azure-scans.html`](examples/azure-scans.html) — a worked output for
+a manga/manhwa reader: ten free-standing "A" constructions, each one idea, one
+azure accent. The flagship technique (the "A" built from stacked manga panels) is
+the recommended pick.
 
 ## Install
 
-**Claude Code** (project or personal skill):
+**Claude Code** (personal or per-project skill):
 
 ```bash
-git clone https://github.com/ajjucoder/markforge.git ~/.claude/skills/markforge
-# or, per-project:
-git clone https://github.com/ajjucoder/markforge.git .claude/skills/markforge
+git clone https://github.com/ajjucoder/logo-maker.git ~/.claude/skills/logo-maker
+# or per-project:
+git clone https://github.com/ajjucoder/logo-maker.git .claude/skills/logo-maker
 ```
 
-The agent will pick it up by its `SKILL.md` frontmatter whenever you ask to
-"design a logo / app icon / brand mark." Then just say:
+Then:
 
-> *Design a logo identity for &lt;product&gt;. Learn the craft from &lt;reference brand&gt;.*
+> **/logo-maker** — design a logo identity for &lt;product&gt;.
 
 **Other runtimes:** point your agent at `SKILL.md`; it links the reference files
-and the fill-in template as it needs them.
+and the fill-in template as needed.
 
 ## Repository layout
 
 ```
 SKILL.md                       the skill (read first)
 references/
-  construction.md              the 1024 grid, primitives, signature tilt, verify loop
+  construction.md              the grid, primitives, the 10 worked letterform ideas, verify loop
   palette-and-type.md          color rationing + type pairings
   output.md                    exporting SVG / favicon / PWA / .icns
 assets/
@@ -69,15 +75,6 @@ assets/
 examples/
   azure-scans.html             a complete worked identity
 ```
-
-## Principles (the short list)
-
-- Meaning over decoration — a mark that means nothing is rejected.
-- One accent color, ideally the brand's namesake.
-- `bezel → screen → glyph` skeleton; 2–4 primitives per glyph.
-- One signature tilt as the system's fingerprint.
-- Verify by *looking* (headless screenshot), never by reading SVG source.
-- Survive 16px or redraw.
 
 ## License
 
