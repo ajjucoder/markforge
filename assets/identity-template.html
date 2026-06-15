@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{BRAND}} · Identity System</title>
+<!--
+  MARKFORGE IDENTITY TEMPLATE
+  Fill the {{TOKENS}}, set the brand vars in :root, and replace the SAMPLE glyph
+  SVGs with your own (built on the 1024 grid — see references/construction.md).
+  Keep the 01–07 section structure and numbering; only swap content.
+-->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family={{DISPLAY_FONT}}:ital@0;1&family={{SANS_FONT}}:wght@400;500;600;700&display=swap');
+
+  :root{
+    --paper:#F2F4FA; --paper-deep:#E4E9F4; --card:#FBFCFF;
+    --ink:#0D1322; --ink-muted:#57617A; --ink-faint:#9AA3BC;
+    --accent:#2563EB; --accent-deep:#1E40AF; --accent-bright:#3B82F6; --accent-soft:#2563EB14;
+    --reader:#0B1020;
+    --hairline:#0D132222;
+    --serif:"{{DISPLAY_FONT_CSS}}", Georgia, serif;
+    --sans:"{{SANS_FONT_CSS}}", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 20% 18%, #0d132208 .7px, transparent .8px),
+      radial-gradient(circle at 68% 64%, #2563eb0a .7px, transparent .8px),
+      radial-gradient(circle at 88% 20%, #0d132206 .7px, transparent .8px);
+    background-size:22px 22px,30px 30px,40px 40px;}
+  ::selection{background:var(--accent);color:#fff;}
+  .wrap{max-width:1080px;margin:0 auto;padding:72px 28px 110px;}
+  header{margin-bottom:64px;}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:22px;}
+  .kicker .sq{width:9px;height:9px;border-radius:2.5px;background:var(--accent);transform:rotate(-15deg);}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,8vw,86px);line-height:.98;letter-spacing:-.01em;}
+  h1 em{font-style:italic;color:var(--accent);}
+  .lede{margin-top:24px;max-width:600px;color:var(--ink-muted);font-size:16px;line-height:1.65;}
+  .lede b{color:var(--ink);font-weight:600;}
+  section{margin-top:84px;}
+  .sec-label{display:flex;align-items:baseline;gap:14px;margin-bottom:30px;border-top:1px solid var(--hairline);padding-top:18px;}
+  .sec-label .no{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--accent);}
+  .sec-label h2{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.01em;}
+  .sec-label .note{margin-left:auto;font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em;max-width:300px;text-align:right;}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline);border-radius:16px;overflow:hidden;}
+  .principle{background:var(--card);padding:26px 24px 28px;}
+  .principle .idx{font-size:11px;letter-spacing:.2em;color:var(--accent);margin-bottom:14px;}
+  .principle h3{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:10px;line-height:1.1;}
+  .principle p{font-size:13.5px;line-height:1.6;color:var(--ink-muted);}
+  .marks{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .mark-tile{border-radius:22px;padding:46px;display:flex;flex-direction:column;align-items:center;gap:24px;border:1px solid var(--hairline);}
+  .mark-tile.light{background:linear-gradient(180deg,#fff,var(--paper-deep));}
+  .mark-tile.dark{background:linear-gradient(180deg,#10182f,var(--reader));border-color:#ffffff14;}
+  .mark-tile .caption{font-size:12px;letter-spacing:.18em;text-transform:uppercase;}
+  .mark-tile.light .caption{color:var(--ink-muted);}.mark-tile.dark .caption{color:#8ea0d6;}
+  .mark-tile svg{filter:drop-shadow(0 22px 40px rgba(13,19,34,.28));border-radius:38px;}
+  .construct{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--hairline);border-radius:20px;padding:34px;}
+  .construct .specs h3{font-family:var(--serif);font-size:26px;font-weight:400;margin-bottom:16px;}
+  .construct .specs ul{list-style:none;display:flex;flex-direction:column;gap:13px;}
+  .construct .specs li{display:flex;gap:12px;font-size:14px;color:var(--ink-muted);line-height:1.45;}
+  .construct .specs li b{color:var(--ink);}
+  .construct .specs code{font-size:12px;background:var(--accent-soft);color:var(--accent-deep);padding:1px 6px;border-radius:5px;}
+  .construct .specs .dot{flex:0 0 auto;width:7px;height:7px;border-radius:2px;background:var(--accent);transform:rotate(-15deg);margin-top:6px;}
+  .construct .draw{display:flex;justify-content:center;}
+  .vars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .var{background:var(--card);border:1px solid var(--hairline);border-radius:18px;padding:30px 24px 24px;text-align:center;transition:transform .3s,box-shadow .3s,border-color .3s;}
+  .var:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 26px 50px -26px var(--accent);}
+  .var .holder{height:128px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .var .holder svg{filter:drop-shadow(0 14px 26px rgba(13,19,34,.22));border-radius:26px;}
+  .var .mng{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:7px;}
+  .var h4{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:6px;}
+  .var p{font-size:12.5px;color:var(--ink-muted);line-height:1.55;}
+  .wordbar{background:linear-gradient(180deg,#fff,var(--paper-deep));border:1px solid var(--hairline);border-radius:20px;padding:48px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;}
+  .wm{display:flex;align-items:center;gap:18px;}
+  .wm .name{font-family:var(--serif);font-size:clamp(38px,6vw,60px);font-weight:400;line-height:1;}
+  .wm .name i{font-style:italic;color:var(--accent);}
+  .wm .tick{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--accent);transform:rotate(-15deg);}
+  .favs{display:flex;align-items:flex-end;gap:36px;flex-wrap:wrap;background:var(--reader);border:1px solid #ffffff14;border-radius:18px;padding:34px 40px;}
+  .fav{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .fav span{font-size:11px;color:#8ea0d6;letter-spacing:.1em;}
+  .pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;}
+  .sw{border-radius:14px;border:1px solid var(--hairline);overflow:hidden;}
+  .sw .chip{height:78px;}
+  .sw .lab{padding:11px 13px;background:var(--card);}
+  .sw .lab b{display:block;font-size:13px;}
+  .sw .lab code{font-size:11px;color:var(--ink-muted);}
+  footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--hairline);font-size:13px;color:var(--ink-faint);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  footer b{color:var(--accent);}
+  @media(max-width:760px){.marks,.construct{grid-template-columns:1fr;}.vars{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker"><span class="sq"></span> {{BRAND}} · Brand Identity</div>
+    <h1>{{HEADLINE}} <em>{{HEADLINE_ACCENT}}</em>.</h1>
+    <p class="lede">{{LEDE — one paragraph: what this identity is and the craft principle behind it.}}</p>
+  </header>
+
+  <!-- 01 PHILOSOPHY -->
+  <section>
+    <div class="sec-label"><span class="no">01</span><h2>The philosophy</h2><span class="note">{{What was learned, and from where.}}</span></div>
+    <div class="principles">
+      <div class="principle"><div class="idx">PRIMITIVES</div><h3>{{Principle 1 title}}</h3><p>{{…}}</p></div>
+      <div class="principle"><div class="idx">STRUCTURE</div><h3>{{Principle 2 title}}</h3><p>{{…}}</p></div>
+      <div class="principle"><div class="idx">RESTRAINT</div><h3>{{Principle 3 title}}</h3><p>{{…}}</p></div>
+      <div class="principle"><div class="idx">MEANING</div><h3>{{Principle 4 title}}</h3><p>{{…}}</p></div>
+      <div class="principle"><div class="idx">TEXTURE</div><h3>{{Principle 5 title}}</h3><p>{{…}}</p></div>
+    </div>
+  </section>
+
+  <!-- 02 PRIMARY MARK (light + dark finishes) -->
+  <section>
+    <div class="sec-label"><span class="no">02</span><h2>The mark</h2><span class="note">{{Primary glyph name, in two finishes.}}</span></div>
+    <div class="marks">
+      <div class="mark-tile light">
+        <!-- SAMPLE GLYPH — replace with your own on the 1024 grid -->
+        <svg width="220" height="220" viewBox="0 0 1024 1024">
+          <defs><linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FCFDFF"/><stop offset="100%" stop-color="#D9E1F2"/></linearGradient>
+          <linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#19234a"/><stop offset="100%" stop-color="#0B1020"/></linearGradient></defs>
+          <rect x="100" y="100" width="824" height="824" rx="184" fill="url(#lb)"/>
+          <rect x="160" y="160" width="704" height="704" rx="140" fill="url(#ls)"/>
+          <rect x="300" y="300" width="424" height="168" rx="20" fill="#EEF4FF"/>
+          <rect x="300" y="488" width="202" height="236" rx="20" fill="#EEF4FF"/>
+          <rect x="522" y="488" width="202" height="236" rx="20" fill="#2563EB"/>
+        </svg>
+        <div class="caption">Paper · light UI</div>
+      </div>
+      <div class="mark-tile dark">
+        <svg width="220" height="220" viewBox="0 0 1024 1024">
+          <defs><linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b3c6e"/><stop offset="100%" stop-color="#0B1020"/></linearGradient>
+          <linearGradient id="ds" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0e1530"/><stop offset="100%" stop-color="#070b18"/></linearGradient></defs>
+          <rect x="100" y="100" width="824" height="824" rx="184" fill="url(#db)"/>
+          <rect x="118" y="118" width="788" height="788" rx="168" fill="none" stroke="#7da0ff" stroke-width="2" opacity=".25"/>
+          <rect x="160" y="160" width="704" height="704" rx="140" fill="url(#ds)"/>
+          <rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/>
+          <rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/>
+          <rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/>
+        </svg>
+        <div class="caption">Reader · dark UI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 CONSTRUCTION -->
+  <section>
+    <div class="sec-label"><span class="no">03</span><h2>The construction</h2><span class="note">Parametric — favicon-legible by design.</span></div>
+    <div class="construct">
+      <div class="specs">
+        <h3>{{One grid, the …}}</h3>
+        <ul>
+          <li><span class="dot"></span><span><b>1024 canvas.</b> Bezel <code>824² · rx184</code>, screen inset 60px <code>704² · rx140</code>.</span></li>
+          <li><span class="dot"></span><span>{{glyph field spec}}</span></li>
+          <li><span class="dot"></span><span>{{where the lone accent goes and what it means}}</span></li>
+          <li><span class="dot"></span><span><b>Progressive detail.</b> {{what survives at 16px}}</span></li>
+        </ul>
+      </div>
+      <div class="draw">
+        <svg width="300" height="300" viewBox="0 0 1024 1024">
+          <rect width="1024" height="1024" rx="40" fill="#fff"/>
+          <g stroke="#2563eb" stroke-width="1.4" opacity=".22"><line x1="512" y1="40" x2="512" y2="984"/><line x1="40" y1="512" x2="984" y2="512"/><line x1="160" y1="40" x2="160" y2="984"/><line x1="864" y1="40" x2="864" y2="984"/><line x1="40" y1="160" x2="984" y2="160"/><line x1="40" y1="864" x2="984" y2="864"/></g>
+          <rect x="100" y="100" width="824" height="824" rx="184" fill="none" stroke="#0d132255" stroke-width="2"/>
+          <rect x="160" y="160" width="704" height="704" rx="140" fill="#0d13220a" stroke="#0d132233" stroke-width="2"/>
+          <rect x="300" y="300" width="424" height="168" rx="20" fill="none" stroke="#1E40AF" stroke-width="3"/>
+          <rect x="300" y="488" width="202" height="236" rx="20" fill="none" stroke="#1E40AF" stroke-width="3"/>
+          <rect x="522" y="488" width="202" height="236" rx="20" fill="#2563EB" opacity=".9"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 VARIATIONS (3–5 marks, each a meaning) -->
+  <section>
+    <div class="sec-label"><span class="no">04</span><h2>{{N}} marks, {{N}} meanings</h2><span class="note">One grammar — same bezel &amp; lone accent.</span></div>
+    <div class="vars">
+      <div class="var">
+        <div class="holder"><svg width="118" height="118" viewBox="0 0 1024 1024"><rect x="100" y="100" width="824" height="824" rx="184" fill="#0B1020"/><rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/><rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/><rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/></svg></div>
+        <div class="mng">{{meaning}}</div><h4>{{Mark name}}</h4><p>{{why this shape, for this product}}</p>
+      </div>
+      <div class="var"><div class="holder"><!-- SAMPLE glyph 2 --></div><div class="mng">{{meaning}}</div><h4>{{Mark name}}</h4><p>{{…}}</p></div>
+      <div class="var"><div class="holder"><!-- SAMPLE glyph 3 --></div><div class="mng">{{meaning}}</div><h4>{{Mark name}}</h4><p>{{…}}</p></div>
+    </div>
+  </section>
+
+  <!-- 05 WORDMARK -->
+  <section>
+    <div class="sec-label"><span class="no">05</span><h2>The wordmark</h2><span class="note">Display serif · accent detail.</span></div>
+    <div class="wordbar">
+      <div class="wm">
+        <svg width="62" height="62" viewBox="0 0 1024 1024"><rect x="100" y="100" width="824" height="824" rx="184" fill="#0B1020"/><rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/><rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/><rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/></svg>
+        <div class="name">{{Word}} <i>{{Word2}}</i><span class="tick" style="margin-left:8px;"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 FAVICON LEGIBILITY -->
+  <section>
+    <div class="sec-label"><span class="no">06</span><h2>Holds up small</h2><span class="note">Survives down to 16px.</span></div>
+    <div class="favs">
+      <div class="fav"><svg width="64" height="64" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#0B1020"/><rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/><rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/><rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/></svg><span>64</span></div>
+      <div class="fav"><svg width="32" height="32" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#0B1020"/><rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/><rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/><rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/></svg><span>32</span></div>
+      <div class="fav"><svg width="16" height="16" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#0B1020"/><rect x="300" y="300" width="424" height="168" rx="20" fill="#D6E4FF"/><rect x="300" y="488" width="202" height="236" rx="20" fill="#D6E4FF"/><rect x="522" y="488" width="202" height="236" rx="20" fill="#3B82F6"/></svg><span>16</span></div>
+    </div>
+  </section>
+
+  <!-- 07 PALETTE -->
+  <section>
+    <div class="sec-label"><span class="no">07</span><h2>The palette</h2><span class="note">Ink + paper + one accent.</span></div>
+    <div class="pal">
+      <div class="sw"><div class="chip" style="background:#2563EB"></div><div class="lab"><b>Accent</b><code>#2563EB</code></div></div>
+      <div class="sw"><div class="chip" style="background:#1E40AF"></div><div class="lab"><b>Accent Deep</b><code>#1E40AF</code></div></div>
+      <div class="sw"><div class="chip" style="background:#0B1020"></div><div class="lab"><b>Reader Ink</b><code>#0B1020</code></div></div>
+      <div class="sw"><div class="chip" style="background:#0D1322"></div><div class="lab"><b>Ink</b><code>#0D1322</code></div></div>
+      <div class="sw"><div class="chip" style="background:#F2F4FA;border-bottom:1px solid var(--hairline)"></div><div class="lab"><b>Paper</b><code>#F2F4FA</code></div></div>
+      <div class="sw"><div class="chip" style="background:#E4E9F4"></div><div class="lab"><b>Paper Deep</b><code>#E4E9F4</code></div></div>
+    </div>
+  </section>
+
+  <footer><span>{{BRAND}} · Identity v1</span><span>Built with <b>markforge</b>.</span></footer>
+
+</div>
+</body>
+</html>
